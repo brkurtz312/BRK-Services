@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - NameRoots | BRK Services</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #333; line-height: 1.6; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #fff; padding: 3rem 2rem; text-align: center; }
+    .header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.8; }
+    .content { max-width: 800px; margin: 2rem auto; padding: 0 2rem; }
+    .content h2 { color: #0f3460; margin-top: 2rem; margin-bottom: 0.5rem; }
+    .content p, .content ul { margin-bottom: 1rem; }
+    .content ul { padding-left: 1.5rem; }
+    .highlight { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 4px; }
+    .highlight p { margin: 0; color: #2e7d32; font-weight: 500; }
+    .note { background: #fff3e0; border-left: 4px solid #ff9800; padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 4px; }
+    .note p { margin: 0; color: #e65100; }
+    footer { text-align: center; padding: 2rem; background: #1a1a2e; color: #fff; opacity: 0.8; margin-top: 3rem; }
+    .back-link { display: inline-block; margin-bottom: 1.5rem; color: #0f3460; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <section class="header">
+    <h1>Privacy Policy</h1>
+    <p>NameRoots — Baby Name Discovery by BRK Services</p>
+  </section>
+  <div class="content">
+    <a class="back-link" href="/">← Back to Home</a>
+
+    <div class="highlight">
+      <p>🛡️ NameRoots is designed with privacy at its core. Your personal data is never sold, shared with advertisers, or used for any purpose outside of delivering the app's features.</p>
+    </div>
+
+    <h2>Introduction</h2>
+    <p>This privacy policy applies to the NameRoots mobile application ("App") developed by BRK Services ("we", "us", or "our"). NameRoots is a baby name discovery app that uses real-time partner sync, audio pronunciation, and curated name data. This policy explains what data we collect, why we collect it, and how it is protected.</p>
+
+    <h2>Data We Collect</h2>
+    <p>NameRoots collects only the minimum data necessary to deliver its core features:</p>
+    <ul>
+      <li><strong>Account information:</strong> Your email address and name, provided when you create an account via Clerk authentication. This is used solely for login and to link you with your partner's session.</li>
+      <li><strong>Swipe data:</strong> Which names you swiped left or right. This is stored in Firebase Firestore and Firebase Realtime Database to enable the partner co-swiping and match detection features.</li>
+      <li><strong>Partner session data:</strong> A shared session identifier and invite code used to sync your swipes with your partner in real time.</li>
+      <li><strong>Your family's last name:</strong> Entered during onboarding and stored locally on your device, used only for audio pronunciation preview. This is never transmitted to our servers.</li>
+      <li><strong>Push notification tokens:</strong> A device token (FCM token) stored in Firestore, used solely to deliver match notifications when you and your partner both like the same name. You can revoke this permission in your device settings at any time.</li>
+      <li><strong>User-recorded audio:</strong> If you record your own pronunciation of a name, the audio clip is processed through OpenAI Whisper for phonetic transcription. Audio clips are not stored permanently and are deleted after transcription.</li>
+      <li><strong>Purchase records:</strong> If you purchase the partner co-swiping unlock, purchase validation is handled by RevenueCat and Apple's App Store. BRK Services does not store payment card information.</li>
+    </ul>
+
+    <h2>Data We Do Not Collect</h2>
+    <ul>
+      <li>We do not collect location data</li>
+      <li>We do not collect health or medical records</li>
+      <li>We do not use advertising SDKs or ad tracking identifiers</li>
+      <li>We do not sell or share your data with data brokers or advertisers</li>
+      <li>We do not collect data from your contacts or address book</li>
+    </ul>
+
+    <h2>How We Use Your Data</h2>
+    <ul>
+      <li><strong>Account and authentication:</strong> To identify you and securely link your session with your partner.</li>
+      <li><strong>Swipe and match sync:</strong> To detect mutual matches between you and your partner in real time.</li>
+      <li><strong>Push notifications:</strong> To alert you when a match occurs. Notifications can be disabled in your device settings at any time.</li>
+      <li><strong>Pronunciation:</strong> To generate and cache phonetic audio previews of names paired with your last name.</li>
+    </ul>
+
+    <h2>Data Storage and Security</h2>
+    <p>Your swipe data and session information are stored in Google Firebase (Firestore and Realtime Database), which is secured by Firebase Security Rules. Only authenticated users involved in a shared session can read or write session data. Firebase data is encrypted at rest and in transit.</p>
+    <p>Your last name is stored locally on your device using AsyncStorage and is never sent to our servers.</p>
+
+    <h2>Third-Party Services</h2>
+    <p>NameRoots uses the following third-party services, each with their own privacy policies:</p>
+    <ul>
+      <li><strong>Clerk</strong> (clerk.com) — authentication and account management</li>
+      <li><strong>Google Firebase</strong> (firebase.google.com) — data storage and real-time sync</li>
+      <li><strong>OpenAI</strong> (openai.com) — audio transcription via Whisper API (for user-recorded pronunciations only)</li>
+      <li><strong>RevenueCat</strong> (revenuecat.com) — in-app purchase management</li>
+      <li><strong>Apple App Store</strong> — payment processing for the one-time purchase</li>
+    </ul>
+
+    <div class="note">
+      <p>NameRoots does not integrate with Facebook, Google Ads, or any advertising network.</p>
+    </div>
+
+    <h2>Data Retention</h2>
+    <p>Your account and session data are retained for as long as your account is active. You may delete your account at any time from the Settings screen in the app, which permanently removes your swipe history and session data from our servers. Locally stored data (such as your last name and swipe deck cache) is removed when you uninstall the app.</p>
+
+    <h2>Children's Privacy</h2>
+    <p>NameRoots is intended for expectant parents and adults. The App is not directed at children under 13, and we do not knowingly collect personal information from children under 13. If you believe a child has provided personal information to us, please contact us and we will promptly delete it.</p>
+
+    <h2>Your Rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+      <li>Access the personal data we hold about you</li>
+      <li>Request deletion of your account and associated data</li>
+      <li>Revoke push notification permissions in your device settings</li>
+      <li>Contact us with any privacy-related questions or concerns</li>
+    </ul>
+
+    <h2>Changes to This Policy</h2>
+    <p>We may update this privacy policy as the App evolves. Any material changes will be communicated via an in-app notice or updated effective date on this page.</p>
+
+    <h2>Contact Us</h2>
+    <p>If you have any questions about this privacy policy or wish to request deletion of your data, please contact us at:</p>
+    <p><strong>BRK Services</strong><br>Email: privacy@brk-services.com</p>
+
+    <p style="margin-top:2rem; color:#999; font-size:0.9rem;">Effective Date: June 29, 2026</p>
+  </div>
+  <footer>
+    <p>&copy; 2026 BRK Services. All rights reserved.</p>
+  </footer>
+</body>
+</html>
