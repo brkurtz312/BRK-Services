@@ -35,17 +35,20 @@
     </div>
 
     <h2>Introduction</h2>
-    <p>This privacy policy applies to the NameRoots mobile application ("App") developed by BRK Services ("we", "us", or "our"). NameRoots is a baby name discovery app that uses real-time partner sync, audio pronunciation, and curated name data. This policy explains what data we collect, why we collect it, and how it is protected.</p>
+    <p>This privacy policy applies to the NameRoots mobile application ("App") developed by BRK Services ("we", "us", or "our"). NameRoots is a baby name discovery app that uses real-time sync between up to four people, audio pronunciation, AI name suggestions, and curated name data. This policy explains what data we collect, why we collect it, and how it is protected.</p>
 
     <h2>Data We Collect</h2>
     <p>NameRoots collects only the minimum data necessary to deliver its core features:</p>
     <ul>
-      <li><strong>Account information:</strong> Your email address and name, provided when you create an account via Clerk authentication. This is used solely for login and to link you with your partner's session.</li>
+      <li><strong>Account information:</strong> Your email address and name, provided when you create an account via Clerk authentication. This is used to sign you in and to link you with the other people in your session.</li>
       <li><strong>Swipe data:</strong> Which names you swiped left or right. This is stored in Firebase Firestore and Firebase Realtime Database to enable the partner co-swiping and match detection features.</li>
-      <li><strong>Partner session data:</strong> A shared session identifier and invite code used to sync your swipes with your partner in real time.</li>
-      <li><strong>Your family's last name:</strong> Entered during onboarding and stored locally on your device, used only for audio pronunciation preview. This is never transmitted to our servers.</li>
-      <li><strong>Push notification tokens:</strong> A device token (FCM token) stored in Firestore, used solely to deliver match notifications when you and your partner both like the same name. You can revoke this permission in your device settings at any time.</li>
-      <li><strong>User-recorded audio:</strong> If you record your own pronunciation of a name, the audio clip is processed through OpenAI Whisper for phonetic transcription. Audio clips are not stored permanently and are deleted after transcription.</li>
+      <li><strong>Session data:</strong> A shared session identifier and invite codes, used to sync swipes in real time between everyone in your session. A session can hold up to four people.</li>
+      <li><strong>Your family's last name:</strong> Entered during onboarding. It is stored on your device and in Firebase Firestore, so it is still there when you sign in on another device. It is also sent to OpenAI as part of the text of a name being spoken aloud, and as context for the AI Name Advisor when you use it.</li>
+      <li><strong>Names of your other children:</strong> If you add sibling names during onboarding, they are stored in Firebase Firestore and sent to OpenAI as context for the AI Name Advisor, so its suggestions fit alongside the names you have already chosen.</li>
+      <li><strong>Heritage and gender preferences:</strong> The heritage blend and gender filter you choose are stored and are sent to OpenAI with each AI Name Advisor request.</li>
+      <li><strong>AI Name Advisor conversations:</strong> What you type into the Advisor is sent to OpenAI to generate a reply, and keywords from it are used to tune later suggestions.</li>
+      <li><strong>Push notification tokens:</strong> A device token (FCM token) stored in Firestore, used solely to deliver match notifications when you and someone else in your session like the same name. You can revoke this permission in your device settings at any time.</li>
+      <li><strong>User-recorded audio:</strong> If you record your own pronunciation of a name, the audio clip is sent to OpenAI for transcription. The recording is then kept on your device so you can play it back, and is deleted when you clear that pronunciation or uninstall the app. BRK Services does not store your recordings on its servers.</li>
       <li><strong>Purchase records:</strong> If you purchase the partner co-swiping unlock, purchase validation is handled by RevenueCat and Apple's App Store. BRK Services does not store payment card information.</li>
     </ul>
 
@@ -64,18 +67,19 @@
       <li><strong>Swipe and match sync:</strong> To detect mutual matches between you and your partner in real time.</li>
       <li><strong>Push notifications:</strong> To alert you when a match occurs. Notifications can be disabled in your device settings at any time.</li>
       <li><strong>Pronunciation:</strong> To generate and cache phonetic audio previews of names paired with your last name.</li>
+      <li><strong>AI Name Advisor:</strong> To suggest names that fit your family, using your surname, sibling names, heritage and gender preferences, the names you have liked, and what you type into the Advisor.</li>
     </ul>
 
     <h2>Data Storage and Security</h2>
     <p>Your swipe data and session information are stored in Google Firebase (Firestore and Realtime Database), which is secured by Firebase Security Rules. Only authenticated users involved in a shared session can read or write session data. Firebase data is encrypted at rest and in transit.</p>
-    <p>Your last name is stored locally on your device using AsyncStorage and is never sent to our servers.</p>
+    <p>Your last name, sibling names and heritage preferences are stored both on your device and in Firestore, so your profile follows you when you sign in on another device.</p>
 
     <h2>Third-Party Services</h2>
     <p>NameRoots uses the following third-party services, each with their own privacy policies:</p>
     <ul>
       <li><strong>Clerk</strong> (clerk.com) — authentication and account management</li>
       <li><strong>Google Firebase</strong> (firebase.google.com) — data storage and real-time sync</li>
-      <li><strong>OpenAI</strong> (openai.com) — audio transcription via Whisper API (for user-recorded pronunciations only)</li>
+      <li><strong>OpenAI</strong> (openai.com) — spoken-name audio, transcription of pronunciations you record, and the AI Name Advisor. Requests to the Advisor include your surname, sibling names, heritage and gender preferences, the names you have liked, and the messages you type.</li>
       <li><strong>RevenueCat</strong> (revenuecat.com) — in-app purchase management</li>
       <li><strong>Apple App Store</strong> — payment processing for the one-time purchase</li>
     </ul>
@@ -85,10 +89,14 @@
     </div>
 
     <h2>Data Retention</h2>
-    <p>Your account and session data are retained for as long as your account is active. You may delete your account at any time from the Settings screen in the app, which permanently removes your swipe history and session data from our servers. Locally stored data (such as your last name and swipe deck cache) is removed when you uninstall the app.</p>
+    <p>Your account and session data are retained for as long as your account is active.</p>
+    <p>You may delete your account at any time from Settings &rarr; Delete Account. This permanently removes your profile, your swipes and your account itself, and cannot be undone.</p>
+    <p>If other people are in your session, the session carries on for them and their swipes and matches are unaffected — you are removed from it and, if you created it, it passes to whoever has been in it longest. A session with nobody left in it is deleted. Names you had matched on stay visible to the people who still like them, but no longer count as liked by you.</p>
+    <p>Locally stored data (such as your swipe deck cache and any pronunciations you recorded) is removed when you uninstall the app.</p>
 
     <h2>Children's Privacy</h2>
-    <p>NameRoots is intended for expectant parents and adults. The App is not directed at children under 13, and we do not knowingly collect personal information from children under 13. If you believe a child has provided personal information to us, please contact us and we will promptly delete it.</p>
+    <p>NameRoots is intended for expectant parents and adults. The App is not directed at children under 13, and we do not knowingly collect personal information from children under 13.</p>
+    <p>If you choose to add sibling names, you are giving us the first names of your own children. We store them only to make name suggestions that fit your family, and they are removed when you delete them or delete your account. If you believe a child has provided personal information to us directly, please contact us and we will promptly delete it.</p>
 
     <h2>Your Rights</h2>
     <p>You have the right to:</p>
@@ -106,7 +114,7 @@
     <p>If you have any questions about this privacy policy or wish to request deletion of your data, please contact us at:</p>
     <p><strong>BRK Services</strong><br>Email: privacy@brk-services.com</p>
 
-    <p style="margin-top:2rem; color:#999; font-size:0.9rem;">Effective Date: June 29, 2026</p>
+    <p style="margin-top:2rem; color:#999; font-size:0.9rem;">Effective Date: September 12, 2026</p>
   </div>
   <footer>
     <p>&copy; 2026 BRK Services. All rights reserved.</p>
