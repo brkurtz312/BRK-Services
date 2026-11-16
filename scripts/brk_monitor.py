@@ -40,7 +40,7 @@ SYNC_REPOS = {
     "Pregnancy-AI-Assistant": {"stale_informational": False},
 }
 SYNC_CHANNEL = "C0BDLUWKCSE"     # BRK Services channel
-ACTIONS_CHANNEL = "C0BDME2HQHY"  # GitHub activity/failures channel
+ACTIONS_CHANNEL = "C0BDP9PJ3L1"  # GitHub activity/failures channel
 STALE_HOURS = 72
 FIRST_RUN_LOOKBACK_HOURS = 16    # matches the old monitor's window
 QUERY_WINDOW_DAYS = 3            # later runs: dedupe by run ID within this window
