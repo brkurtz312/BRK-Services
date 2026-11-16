@@ -1,0 +1,79 @@
+name: BRK Monitors
+
+on:
+  schedule:
+    - cron: "30 12 * * *"   # Actions monitor — daily (6:30 AM CST / 7:30 AM CDT)
+    - cron: "0 12 * * 1-5"  # Sync monitor — 7:00 AM CDT
+    - cron: "0 13 * * 1-5"  # Sync monitor — 7:00 AM CST (script skips whichever isn't 7 AM CT)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Which monitor to run
+        type: choice
+        options: [both, actions, sync]
+        default: both
+      post_to_slack:
+        description: Post alerts to Slack and save state (off = dry run)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  BRK_GITHUB_PAT: ${{ secrets.BRK_GITHUB_PAT }}
+  SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+  POST_TO_SLACK: ${{ github.event_name == 'schedule' || inputs.post_to_slack }}
+  SKIP_TIME_GATE: ${{ github.event_name == 'workflow_dispatch' }}
+  FAIL_ON_ALERT: "true"
+  STATE_DIR: .monitor-state
+
+jobs:
+  actions-monitor:
+    if: >-
+      github.event.schedule == '30 12 * * *' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode != 'sync')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: brk-actions-monitor
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: .monitor-state/actions.json
+          key: brk-actions-state-${{ github.run_id }}
+          restore-keys: brk-actions-state-
+      - name: Check for failed workflow runs
+        run: python3 scripts/brk_monitor.py actions
+      - name: Save state
+        if: always() && env.POST_TO_SLACK == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .monitor-state/actions.json
+          key: brk-actions-state-${{ github.run_id }}
+
+  sync-monitor:
+    if: >-
+      github.event.schedule == '0 12 * * 1-5' ||
+      github.event.schedule == '0 13 * * 1-5' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode != 'actions')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: brk-sync-monitor
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: .monitor-state/sync.json
+          key: brk-sync-state-${{ github.run_id }}
+          restore-keys: brk-sync-state-
+      - name: Check Replit sync health
+        run: python3 scripts/brk_monitor.py sync
+      - name: Save state
+        if: always() && env.POST_TO_SLACK == 'true' && hashFiles('.monitor-state/sync.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .monitor-state/sync.json
+          key: brk-sync-state-${{ github.run_id }}
