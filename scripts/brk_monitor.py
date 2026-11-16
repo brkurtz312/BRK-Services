@@ -29,16 +29,12 @@ OWNER = "brkurtz312"
 ALL_REPOS = [
     "call-scheduler",
     "Pregnancy-AI-Assistant",
-    "Surgery-Ready",  # formerly Womens-Surgery-Assistant; decoupled from Replit
+    "Surgery-Ready",
     "BRK-Services",
     "patient-surgery-ai-assistant-v2-validation",
+    "Bloom",
 ]
-# Replit-synced repos. stale_informational: staleness is listed but never
-# triggers an alert on its own.
-SYNC_REPOS = {
-    "call-scheduler": {"stale_informational": False},
-    "Pregnancy-AI-Assistant": {"stale_informational": False},
-}
+SYNC_REPOS = {}
 SYNC_CHANNEL = "C0BDLUWKCSE"     # BRK Services channel
 ACTIONS_CHANNEL = "C0BDP9PJ3L1"  # GitHub activity/failures channel
 STALE_HOURS = 72
