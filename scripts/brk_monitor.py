@@ -235,7 +235,7 @@ def run_actions():
                        f"{len(failed)} failed, {len(new)} new failures")
         for r in new:
             new_failures.append((repo, r))
-            seen.add(r["id"])
+          
     write_summary(summary)
 
     alerted, post_ok = False, True
@@ -251,6 +251,8 @@ def run_actions():
         if len(new_failures) > MAX_FAILURES_LISTED:
             parts.append(f"\n…and {len(new_failures) - MAX_FAILURES_LISTED} more.")
         post_ok &= slack(ACTIONS_CHANNEL, "\n".join(parts))
+        if post_ok:
+            seen.update(r["id"] for _, r in new_failures)
         alerted = True
 
     # Report API errors only when they change, so an outage isn't spammed daily.
