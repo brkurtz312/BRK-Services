@@ -229,7 +229,8 @@ def run_actions():
         # Don't report this monitor's own red runs back to itself.
         runs = [r for r in runs if not (f"{OWNER}/{repo}".lower() == own_repo
                                         and r.get("name") == own_wf)]
-        failed = [r for r in runs if r.get("conclusion") in FAILED_CONCLUSIONS]
+        failed = [r for r in runs if r.get("conclusion") in FAILED_CONCLUSIONS
+                  and r.get("head_branch") == "main"]
         new = [r for r in failed if r["id"] not in seen]
         summary.append(f"{repo}: {len(runs)} completed runs, "
                        f"{len(failed)} failed, {len(new)} new failures")
