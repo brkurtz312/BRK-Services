@@ -33,6 +33,10 @@ ALL_REPOS = [
     "BRK-Services",
     "patient-surgery-ai-assistant-v2-validation",
     "Bloom",
+    "nameroots",
+    "BabyReady",
+    "nameroots-landing",
+    "babyready-ve",
 ]
 SYNC_REPOS = {}
 SYNC_CHANNEL = "C0BDLUWKCSE"     # BRK Services channel
